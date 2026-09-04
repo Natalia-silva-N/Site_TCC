@@ -1,69 +1,117 @@
-  /* ---------- específico da página de Campanhas ---------- */
-  .page-hero{
-    padding:64px 0 40px;
-    text-align:center;
-    border-bottom:1px solid var(--line);
-  }
-  .page-hero .eyebrow{ color: var(--rose-soft); }
-  .page-hero h1{
-    margin-top:14px;
-    font-size:clamp(1.9rem, 4vw, 2.6rem);
-  }
-  .page-hero p.lede{
-    max-width:56ch; margin:16px auto 0;
-    color:var(--cream-dim);
-  }
+ .page-hero{
+  padding:64px 0 40px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+}
+.page-hero .eyebrow{ color: var(--rose-soft); }
+.page-hero h1{
+  margin-top:14px;
+  font-size:clamp(1.9rem, 4vw, 2.6rem);
+}
+.page-hero p.lede{
+  max-width:56ch; margin:16px auto 0;
+  color:var(--cream-dim);
+}
 
-  .campaigns{ padding:56px 0 80px; }
+.mural-layout{
+  display:flex; flex-direction:column; gap:28px;
+  max-width:680px; margin:0 auto;
+  padding:40px 0 80px;
+}
 
-  .campaign-grid{
-    display:grid;
-    grid-template-columns:repeat(2, 1fr);
-    gap:22px;
-  }
-  @media (max-width:760px){ .campaign-grid{ grid-template-columns:1fr; } }
+.regras-box{
+  background:linear-gradient(120deg, rgba(204,150,131,0.14), rgba(150,172,147,0.10));
+  border:1px solid rgba(217,179,108,0.25);
+  border-radius:20px;
+  padding:24px 28px;
+}
+.regras-box h3{ font-size:1.05rem; margin-bottom:12px; }
+.regras-box ul{ margin:0; padding-left:20px; color:var(--cream-dim); font-size:0.88rem; }
+.regras-box li{ margin-bottom:6px; }
 
-  .campaign-card{
-    position:relative;
-    background:var(--bg-soft);
-    border:1px solid var(--line);
-    border-radius:20px;
-    padding:30px 26px 26px;
-    overflow:hidden;
-  }
-  .campaign-card::before{
-    content:"";
-    position:absolute; left:0; top:0; bottom:0;
-    width:5px;
-    background:var(--accent, var(--rose));
-  }
-  .campaign-card .month{
-    font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
-    color:var(--accent, var(--rose-soft));
-    margin-bottom:10px; display:block;
-  }
-  .campaign-card h3{
-    font-size:1.35rem; margin-bottom:10px;
-  }
-  .campaign-card p{
-    color:var(--cream-dim); font-size:0.92rem; margin:0;
-  }
+.novo-post{
+  background:var(--bg-soft);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px 26px;
+  display:flex; flex-direction:column; gap:12px;
+}
+.novo-post h3{ font-size:1.05rem; }
+.novo-post input[type="text"], .novo-post textarea{
+  background:var(--bg); border:1px solid var(--line); border-radius:12px;
+  padding:10px 14px; color:var(--cream);
+  font-family:'Karla', sans-serif; font-size:0.92rem; outline:none; resize:vertical;
+}
+.post-foto-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.foto-label{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:0.85rem; color:var(--cream-dim); cursor:pointer;
+  border:1px solid var(--line); border-radius:100px; padding:8px 14px;
+}
+.foto-label:hover{ border-color:var(--gold); color:var(--gold); }
+.foto-label svg{ width:16px; height:16px; }
+#foto-preview-nome{ font-size:0.8rem; color:var(--cream-dim); }
+.foto-preview{ max-width:220px; border-radius:14px; margin-top:4px; }
+.novo-post .btn{ align-self:flex-start; }
 
-  .campaign-card.janeiro{ --accent: var(--cream); }
-  .campaign-card.setembro{ --accent: var(--gold); }
-  .campaign-card.violencia{ --accent: var(--rose); }
-  .campaign-card.saude-mulher{ --accent: var(--sage); }
+.feed{ display:flex; flex-direction:column; gap:20px; }
+.feed-vazio{ text-align:center; color:var(--cream-dim); font-size:0.9rem; padding:30px 0; }
 
-  .help-note{
-    margin-top:40px;
-    display:flex; align-items:center; justify-content:space-between; gap:20px;
-    flex-wrap:wrap;
-    background:linear-gradient(120deg, rgba(204,150,131,0.14), rgba(150,172,147,0.10));
-    border:1px solid rgba(217,179,108,0.25);
-    border-radius:24px;
-    padding:28px 32px;
-  }
-  .help-note p{ margin:0; color:var(--cream-dim); font-size:0.92rem; max-width:52ch; }
-  .help-note .num{
-    font-family:'Fraunces', serif; font-size:2rem; color:var(--rose-soft); white-space:nowrap;
-  }
+.post-card{
+  background:var(--bg-soft); border:1px solid var(--line);
+  border-radius:20px; padding:22px 24px;
+}
+.post-head{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.avatar{
+  width:38px; height:38px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Fraunces', serif; font-weight:600; color:#2A1A18; flex-shrink:0;
+}
+.post-meta .nome{ font-weight:600; font-size:0.92rem; }
+.post-meta .data{ font-size:0.76rem; color:var(--cream-dim); }
+.post-texto{ font-size:0.94rem; color:var(--cream); margin-bottom:12px; white-space:pre-wrap; }
+.post-foto{ max-width:100%; border-radius:14px; margin-bottom:12px; }
+
+.post-acoes{
+  display:flex; align-items:center; gap:16px;
+  border-top:1px solid var(--line); padding-top:12px;
+}
+.acao-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  background:none; border:none; color:var(--cream-dim);
+  font-family:'Karla', sans-serif; font-size:0.85rem; cursor:pointer;
+  padding:4px 6px; border-radius:8px;
+}
+.acao-btn svg{ width:17px; height:17px; }
+.acao-btn:hover{ color:var(--cream); }
+.acao-btn.liked{ color:var(--rose); }
+.acao-btn.liked svg{ fill:var(--rose); }
+.acao-btn.denunciar{ margin-left:auto; }
+.acao-btn.denunciar:hover{ color:var(--gold); }
+
+.comentarios{ margin-top:14px; display:none; flex-direction:column; gap:10px; }
+.comentarios.aberto{ display:flex; }
+.comentario{ background:var(--bg); border-radius:12px; padding:10px 14px; font-size:0.86rem; }
+.comentario .nome{ font-weight:600; margin-right:6px; }
+.comentario .texto{ color:var(--cream-dim); }
+.denunciar-comentario{
+  background:none; border:none; color:var(--cream-dim);
+  font-size:0.72rem; cursor:pointer; padding:0; margin-top:4px;
+}
+.denunciar-comentario:hover{ color:var(--gold); }
+
+.novo-comentario{ display:flex; gap:8px; margin-top:6px; }
+.novo-comentario input{
+  flex:1; background:var(--bg); border:1px solid var(--line);
+  border-radius:100px; padding:8px 14px; color:var(--cream);
+  font-size:0.85rem; outline:none;
+}
+.novo-comentario button{
+  background:var(--rose); color:#2A1A18; border:none;
+  border-radius:100px; padding:0 16px; font-size:0.82rem; font-weight:600; cursor:pointer;
+}
+
+.conteudo-oculto{
+  font-size:0.85rem; color:var(--cream-dim); font-style:italic;
+  background:var(--bg); border-radius:12px; padding:12px 16px;
+}
