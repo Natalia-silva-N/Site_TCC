@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entre nós mulheres Página Inicial</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js.js"></script>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.google.com/share?selection.family=Nunito:ital,wght@0,200..1000;1,200..1000" rel="stylesheet">
+<link rel="stylesheet" href="1page.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap header-flex">
+    <div class="logo">
+      <img src="imgs/logotype2.png" alt="Logo Entre nós, Mulheres" style="width: 40px; height: auto;"> 
+      Entre nós, Mulheres!
+    </div>
+    
+    
+    <nav class="menu">
+      <a href="#inicio">Início</a>
+      <a href="#explorar">Conteúdos</a>
+      <a href="#ajuda">Ajuda</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="arch">
+        <span class="eyebrow">seja bem-vinda</span>
+        <p class="quote" id="quote">"Você não precisa enfrentar isso sozinha."</p>
+      </div>
+
+      <h1>Um espaço para cuidar da sua <em>saúde mental</em>, no seu tempo.</h1>
+      <p class="lede">Entre nós, Mulheres existe para informar, acolher e orientar mulheres sobre saúde mental — 
+        com conteúdos educativos, espaços de apoio, dicas de autocuidado e caminhos para encontrar ajuda profissional.</p>
+
+      <div class="cta-row">
+        <a  class="btn btn-ghost">Explorar conteúdos</a>
+        <a  class="btn btn-primary">Preciso de ajuda agora</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="importancia">
+    <div class="wrap grid">
+      <blockquote>“Cuidar da mente também é cuidar da vida.”</blockquote>
+      <div>
+        <span class="eyebrow">Por que isso importa?</span>
+        <p style="margin-top:14px;">O cuidado psicológico é essencial para a prevenção e o tratamento de condições como ansiedade, depressão e burnout — 
+        ajudando a reconhecer os sinais do adoecimento mental e a promover mais qualidade de vida. O acompanhamento profissional, o apoio familiar e a 
+        conscientização social são fundamentais para fortalecer a saúde emocional das mulheres.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section id="ajuda">
+    <div class="wrap">
+      <div class="help">
+        <div>
+          <h3>Precisa falar com alguém agora?</h3>
+          <p>O CVV oferece apoio emocional gratuito e sigiloso, 24 horas por dia, todos os dias.</p>
+        </div>
+        <div class="num">188</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Seção do Chatbot -->
+<section id="chat-ia" style="padding: 60px 0; background: var(--bg-soft);">
+  <div class="wrap" style="max-width: 700px;">
+    <div class="section-head">
+      <h2>Converse com nossa Assistente</h2>
+      <p style="color: var(--cream-dim);">Tire dúvidas rápidas sobre saúde mental e autocuidado.</p>
+    </div>
+
+    <!-- Caixa principal do chat -->
+    <div class="chat-container" style="background: var(--bg); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; height: 400px;">
+      
+      <!-- Onde aparecem as mensagens -->
+      <div id="chat-mensagens" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;">
+        <div style="background: var(--bg-soft-2); padding: 10px 14px; border-radius: 12px; max-width: 80%; align-self: flex-start; color: var(--cream);">
+          Olá! Sou a assistente virtual do "Entre nós, Mulheres". Como posso te ajudar hoje?
+        </div>
+      </div>
+
+      <!-- Área de digitação -->
+      <div style="display: flex; padding: 12px; background: var(--bg-soft); border-top: 1px solid var(--line);">
+        <input type="text" id="chat-input" placeholder="Digite sua dúvida aqui..." style="flex: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: var(--cream); outline: none;">
+        <button id="chat-enviar" style="background: var(--rose); color: #2A1A18; border: none; border-radius: 10px; padding: 0 20px; margin-left: 8px; font-weight: 600; cursor: pointer;">Enviar</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><span class="logo-mark"></span> Entre nós, Mulheres</div>
+    <p class="closing">"Sua saúde mental importa."</p>
+    <p>Feito com cuidado para acolher, informar e orientar. Você não está sozinha.</p>
+  </div>
+</footer>
+
+</body>
+</html>
