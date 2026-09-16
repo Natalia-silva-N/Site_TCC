@@ -4,15 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pagina do Mural</title>
-<link rel="stylesheet" href="css/style.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.google.com/share?selection.family=Nunito:ital,wght@0,200..1000;1,200..1000" rel="stylesheet">
 <link rel="stylesheet" href="page1.css">
-<link rel="stylesheet" href="page3.css">
-
-
+<link rel="stylesheet" href="page4.css">
 </head>
 <body>
 
@@ -22,10 +19,9 @@
       <img src="imagens/logotype2.png" alt="Logo Entre nós, Mulheres" style="width: 40px; height: auto;">
       Entre nós, Mulheres!
     </a>
-
     <nav class="menu">
       <a href="index.html#inicio">Início</a>
-      <a href="informacoes.html">Conteúdos</a>
+      <a href="conteudos.html">Conteúdos</a>
       <a href="index.html#ajuda">Ajuda</a>
     </nav>
   </div>
@@ -34,46 +30,46 @@
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <span class="eyebrow">Campanhas e Conscientização</span>
-      <h1>Datas e causas que merecem atenção</h1>
-      <p class="lede">Conteúdos sobre campanhas de saúde mental e sobre a saúde da mulher, para informar, prevenir e acolher.</p>
+      <span class="eyebrow">Comunidade</span>
+      <h1>Mural</h1>
+      <p class="lede">Um espaço pra compartilhar experiências, desabafar, postar uma foto e trocar palavras de apoio com outras mulheres.</p>
     </div>
   </section>
 
-  <section class="campaigns">
-    <div class="wrap">
-      <div class="campaign-grid">
+  <section>
+    <div class="wrap mural-layout">
 
-        <div class="campaign-card janeiro">
-          <span class="month">Janeiro Branco</span>
-          <h3>Janeiro Branco</h3>
-          <p>A campanha aborda a importância do cuidado emocional, da saúde psicológica e da conscientização sobre o bem-estar mental.</p>
-        </div>
-
-        <div class="campaign-card setembro">
-          <span class="month">Setembro Amarelo</span>
-          <h3>Setembro Amarelo</h3>
-          <p>A campanha conscientiza sobre a prevenção ao suicídio, incentivando o cuidado com a saúde mental e a busca por ajuda psicológica.</p>
-        </div>
-
-        <div class="campaign-card violencia">
-          <span class="month">Conscientização</span>
-          <h3>Violência psicológica</h3>
-          <p>Informações e conscientização sobre violência psicológica, seus sinais, impactos emocionais e formas de buscar ajuda.</p>
-        </div>
-
-        <div class="campaign-card saude-mulher">
-          <span class="month">Bem-estar</span>
-          <h3>Saúde da mulher</h3>
-          <p>Temas relacionados à saúde física e mental feminina, promovendo informação, acolhimento e conscientização sobre qualidade de vida.</p>
-        </div>
-
+      <div class="regras-box">
+        <h3>Antes de postar</h3>
+        <ul>
+          <li>Este é um espaço de acolhimento — trate as outras pessoas com respeito.</li>
+          <li>Evite compartilhar dados pessoais sensíveis, como endereço ou telefone.</li>
+          <li>Se você está em crise, ligue para o CVV (188). O mural não substitui ajuda profissional.</li>
+          <li>Posts com ofensas ou conteúdo prejudicial podem ser denunciados e ficam ocultos para revisão.</li>
+        </ul>
       </div>
 
-      <div class="help-note">
-        <p>Se alguma dessas causas toca de perto, não precisa passar por isso sozinha — o CVV oferece apoio emocional gratuito e sigiloso, 24h por dia.</p>
-        <div class="num">188</div>
+      <div class="novo-post">
+        <h3>Compartilhar algo</h3>
+        <input type="text" id="post-nome" placeholder="Seu nome (deixe em branco para postar como Anônima)">
+        <textarea id="post-texto" rows="3" placeholder="O que você quer compartilhar?"></textarea>
+        <div class="post-foto-row">
+          <label class="foto-label" for="post-foto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/>
+              <circle cx="12" cy="13" r="3.5"/>
+            </svg>
+            Adicionar foto
+          </label>
+          <input type="file" id="post-foto" accept="image/*" hidden>
+          <span id="foto-preview-nome"></span>
+        </div>
+        <img id="foto-preview" class="foto-preview" hidden alt="Pré-visualização da foto">
+        <button id="post-enviar" class="btn btn-primary">Publicar</button>
       </div>
+
+      <div id="feed" class="feed"></div>
+
     </div>
   </section>
 </main>
@@ -86,5 +82,6 @@
   </div>
 </footer>
 
+<script src="mural.js"></script>
 </body>
 </html>
