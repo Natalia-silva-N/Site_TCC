@@ -1,20 +1,23 @@
   :root{
-    --bg: #312241;
-    --bg-soft: #3c2a4d;
-    --bg-soft-2: #7648a5;
-    --cream: #F4ECE0;
-    --cream-dim: #C9BEC8;
-    --rose: #CC9683;
-    --rose-soft: #E4B9A8;
-    --sage: #96AC93;
-    --gold: #D9B36C;
-    --line: rgba(244,236,224,0.14);
+    --bg: #FBF3E8;
+    --bg-soft: #F3E2CB;
+    --bg-soft-2: #E9CFAE;
+    --cream: #3B2A22;
+    --cream-dim: #7A6455;
+    --wine: #6E2439;
+    --wine-deep: #4E1524;
+    --wine-soft: #A45A6B;
+    --rose: #C98C6D;
+    --rose-soft: #E3B79A;
+    --sage: #7C9473;
+    --gold: #B0812E;
+    --line: rgba(59,42,34,0.14);
+    --shadow: 0 16px 40px -26px rgba(59,42,34,0.45);
     --radius-lg: 28px;
     --maxw: 1120px;
   }
 
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+
   body{
     margin:0;
     background:var(--bg);
@@ -28,34 +31,30 @@
     font-weight:500;
     letter-spacing:-0.01em;
     margin:0;
+    color:var(--wine-deep);
   }
-  a{color:inherit;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  img{
+    max-width:100%;
+    display:block;
+  }
+  .wrap{
+    max-width:var(--maxw); 
+    margin:0 auto; 
+    padding:0 28px;
+  }
   .eyebrow{
-    text-transform:uppercase;
-    letter-spacing:0.16em;
-    font-size:1rem;
-    font-weight:600;
-    color: #ffffff;
+    letter-spacing:0.02em;
+    font-size:0.98rem;
+    font-weight:700;
+    color: var(--wine);
   }
 
-  .cta-row {
-    margin-top: clamp(20px, 5vw, 50px);
-  }
 
-  /* ---------- focus ---------- */
-  a:focus-visible, button:focus-visible, .navlink:focus-visible{
-    outline:2px solid var(--gold);
-    outline-offset:3px;
-    border-radius:6px;
-  }
-
-  /* ---------- header ---------- */
-/* ---------- header ---------- */
+  /* ---------- cabeçalho ---------- */
   header{
     position:sticky; top:0; z-index:50;
-    background:rgba(36,27,46,0.85);
+    background:rgba(251,243,232,0.92);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
     width: 100%;
@@ -63,12 +62,12 @@
 
   .logo{
     font-family: 'Nunito', sans-serif;
-    font-size:1.35rem;
-    font-weight:600;
-    display:flex; 
-    align-items:center; 
+    font-size:1.3rem;
+    font-weight:700;
+    display:flex;
+    align-items:center;
     gap:10px;
-    color: var(--cream);
+    color: var(--wine-deep);
     text-decoration: none;
   }
 
@@ -76,153 +75,139 @@
     width:14px;
     height:14px;
     border-radius:50%;
-    background: radial-gradient(circle, #CC9683, #7648A5);
+    background: radial-gradient(circle, var(--rose), var(--wine));
     flex-shrink:0;
   }
 
-  /* Organiza o topo para o logo ficar na esquerda e o menu na direita */
   .header-flex {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 70px; 
+    height: 74px;
     width: 100%;
-    max-width: var(--maxw); /* Limita para 1120px, igual ao resto do site */
-    margin: 0 auto;         /* Centraliza perfeitamente na tela cheia (F11) */
-    padding: 0 28px;        /* Mantém a margem lateral segura */
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
   }
 
-  /* Dá um espaço entre as palavras do menu */
   .menu {
     display: flex;
-    gap: 30px;
+    gap: 6px;
   }
 
-  /* Tira o sublinhado padrão dos links e arruma a letra */
   .menu a {
     text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
+    font-weight: 600;
+    font-size: 0.94rem;
     color: var(--cream);
-    transition: all 0.3s ease; 
-    position: relative;
-    padding: 6px 15px;
-    border-radius: 8px;
+    transition: background .2s ease, color .2s ease;
+    padding: 8px 16px;
+    border-radius: 100px;
   }
 
-  /* O sublinhado que aparece */
-  .menu a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -4px;
-    left: 0;
-    background-color: var(--rose-soft);
-    transition: width 0.3s ease;
-  }
-
-  /* Quando passa o mouse, o sublinhado cresce */
-  .menu a:hover::after {
-    width: 100%;
-  }
-
-  /* Muda a cor da palavra quando o mouse passa por cima */
   .menu a:hover {
-    color: #ffffff; 
-    background-color: #7648a5;
+    color: var(--bg);
+    background-color: var(--wine);
   }
 
-
-
-  /* ---------- painel de abertura ---------- */
+  /* ---------- hero ---------- */
   .hero{
-    position:relative;
-    min-height:calc(100svh - 40px); 
-    display:flex;
-    align-items:center;
-    padding:48px 0;
+    padding:56px 0 72px;
     overflow:hidden;
-    text-align:center;
   }
-  .hero .wrap{ width:100%; }
-  .hero-glow{
-    position:absolute; left:50%; top:8%;
-    width:640px; height:640px;
-    transform:translateX(-50%);
-    background:radial-gradient(circle, rgba(204,150,131,0.30), rgba(150,172,147,0.14) 45%, transparent 70%);
-    filter:blur(10px);
-    border-radius:50%;
-    animation:breathe 7s ease-in-out infinite;
-    pointer-events:none;
+  .hero .wrap{ 
+    width:100%; 
   }
 
-  .arch{
-    position:relative;
-    width:min(600px, 92vw);
-    min-height:280px;
-    margin:0 auto;
-    background:linear-gradient(180deg, var(--bg-soft-2), var(--bg-soft));
-    border:1px solid rgba(217,179,108,0.22);
-    border-radius:260px 260px 20px 20px;
-    padding:64px 34px 40px;
-    box-shadow:0 30px 70px -30px rgba(0,0,0,0.55);
-    color: white;
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
   }
-  
-  .quote{
+
+  .hero-copy h1{
+    margin-top:16px;
+    font-size:clamp(2rem, 4vw, 2.9rem);
+    line-height:1.18;
+    max-width:15ch;
+  }
+  .hero-copy h1 em{
+    color:var(--wine); 
+    font-style:italic;
+  }
+  .hero-copy p.lede{
+    max-width:48ch; 
+    margin:20px 0 0;
+    color:var(--cream-dim);
+    font-size:1.04rem;
+  }
+
+  .hero-photo{
+    position:relative;
+    border-radius: var(--radius-lg);
+    overflow:hidden;
+    box-shadow: var(--shadow);
+    border:1px solid var(--line);
+    aspect-ratio: 4 / 5;
+  }
+  .hero-photo img{
+    width:100%; 
+    height:100%; 
+    object-fit:cover;
+  }
+  .hero-quote-card{
+    position:absolute;
+    left:20px; 
+    right:20px; 
+    bottom:20px;
+    background:rgba(251,243,232,0.94);
+    backdrop-filter:blur(6px);
+    border-radius:18px;
+    padding:16px 20px;
+    box-shadow:0 12px 30px -18px rgba(59,42,34,0.5);
+  }
+  .hero-quote-card p{
     font-family:'Fraunces', serif;
     font-style:italic;
-    font-weight:400;
-    font-size:clamp(1.4rem, 3vw, 1.9rem);
-    line-height:1.35;
-    color:var(--cream);
-    height:3.8em;
-    display:flex; align-items:center; justify-content:center;
+    font-weight:500;
+    font-size:1.02rem;
+    color:var(--wine-deep);
+    margin:0;
     transition:opacity .5s ease;
   }
-  .quote.fade{opacity:0;}
-
-  .hero h1{
-    margin-top:38px;
-    font-size:clamp(1.9rem, 4vw, 2.7rem);
-    line-height:1.2;
-    max-width:16ch;
-    margin-left:auto; margin-right:auto;
+  .hero-quote-card p.fade{
+    opacity:0;
   }
-  .hero h1 em{color:var(--rose-soft); font-style:italic;}
-  .hero p.lede{
-    max-width:52ch; margin:20px auto 0;
-    color:var(--cream-dim);
-    font-size:1.02rem;
- }
 
-   /* ---------- butões  ---------- */
+
+  /* ---------- botões  ---------- */
   .btn{
-    display:inline-flex; 
-    align-items:center; 
+    display:inline-flex;
+    align-items:center;
     gap:8px;
     padding:14px 26px;
     border-radius:100px;
     font-family:'Karla', sans-serif;
-    font-weight:600; 
+    font-weight:700;
     font-size:0.95rem;
     text-decoration:none;
     border:1px solid transparent;
     cursor:pointer;
-    transition:transform .18s ease, background .18s ease, border-color .18s ease;
   }
   .btn:hover{transform:translateY(-2px);}
-  .btn-primary{ background:var(--rose); color:#2A1A18; }
-  .btn-primary:hover{ background:var(--rose-soft); }
-  .btn-ghost{ border-color:rgba(244,236,224,0.35); color:var(--cream); }
-  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+  .btn-primary{ background:var(--wine); color:var(--bg); }
+  .btn-primary:hover{ background:var(--wine-deep); }
+  .btn-ghost{ border-color:var(--wine); color:var(--wine-deep); }
+  .btn-ghost:hover{ background:var(--bg-soft); }
 
-  /* ---------- disign dos comteuo dos site ---------- */
-  section{padding:74px 0;}
+  /* ---------- seções gerais ---------- */
+  section{
+    padding:74px 0;
+  }
   .section-head{
-    max-width:640px; 
-    margin:0 auto 46px; 
+    max-width:640px;
+    margin:0 auto 46px;
     text-align:center;
   }
   .section-head h2{
@@ -230,8 +215,8 @@
     margin-top:12px;
   }
   .leaf{
-    width:20px; 
-    height:20px; 
+    width:20px;
+    height:20px;
     margin:0 auto;
     color:var(--sage);
   }
@@ -243,23 +228,23 @@
     border-bottom:1px solid var(--line);
   }
   .importancia .grid{
-    display:grid; 
-    grid-template-columns:0.9fr 1.1fr; 
-    gap:56px; 
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
     align-items:center;
   }
   .importancia blockquote{
-    margin:0; 
-    font-family:'Fraunces', serif; 
-    font-weight:500; 
+    margin:0;
+    font-family:'Fraunces', serif;
+    font-weight:500;
     font-style:italic;
-    font-size:clamp(1.3rem,2.4vw,1.7rem); 
-    line-height:1.4; 
-    color:var(--rose-soft);
-    border-left:2px solid var(--gold); 
+    font-size:clamp(1.3rem,2.4vw,1.7rem);
+    line-height:1.4;
+    color:var(--wine);
+    border-left:3px solid var(--gold);
     padding-left:24px;
   }
-  .importancia p{color:var(--cream-dim); 
+  .importancia p{color:var(--cream-dim);
     font-size:1rem;}
   @media (max-width:820px){
     .importancia .grid{grid-template-columns:1fr; gap:30px;}
@@ -267,37 +252,38 @@
 
   .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); 
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
 
   .card {
-    background: var(--bg-soft);
-    border: 1px solid rgba(255, 255, 255, 0.1); 
+    background: #ffffff;
+    border: 1px solid var(--line);
     border-radius: 20px;
     padding: 26px 22px;
     text-decoration: none;
-    display: flex; 
-    flex-direction: column; 
-    align-items: flex-start; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 12px;
+    box-shadow: var(--shadow);
+    transition: transform .18s ease, border-color .18s ease;
   }
 
-  .card:hover { 
-    border-color: rgba(217, 179, 108, 0.4); 
-    transform: translateY(-4px); 
-    background: var(--bg-soft-2); 
+  .card:hover {
+    border-color: var(--wine-soft);
+    transform: translateY(-4px);
   }
 
   .card .icon {
-    width: 38px; 
-    height: 38px; 
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: rgba(150, 172, 147, 0.16);
-    display: flex; 
-    align-items: center; 
+    background: rgba(110, 36, 57, 0.1);
+    display: flex;
+    align-items: center;
     justify-content: center;
-    color: #fff; 
+    color: var(--wine);
   }
 
   .card .icon svg {
@@ -305,47 +291,47 @@
     height: 19px;
   }
 
-  .card h3 { 
+  .card h3 {
     margin: 0;
-    font-size: 1.05rem; 
-    font-weight: 600; 
+    font-size: 1.05rem;
+    font-weight: 600;
   }
 
-  .card p { 
-    margin: 0; 
-    font-size: 0.88rem; 
-    color: var(--cream-dim); 
+  .card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--cream-dim);
     line-height: 1.5;
   }
 
   /* ---------- Precisa de Ajuda? ---------- */
   .help{
-    background:linear-gradient(120deg, rgba(204,150,131,0.14), rgba(150,172,147,0.10));
-    border:1px solid rgba(217,179,108,0.25);
+    background:linear-gradient(120deg, rgba(110,36,57,0.08), rgba(124,148,115,0.10));
+    border:1px solid rgba(176,129,46,0.3);
     border-radius:24px;
     padding:34px 32px;
-    display:flex; 
-    align-items:center; 
-    justify-content:space-between; 
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
     gap:24px;
     flex-wrap:wrap;
   }
   .help div h3{ font-size:1.15rem; margin-bottom:6px; }
   .help div p{ margin:0; color:var(--cream-dim); font-size:0.92rem; max-width:52ch; }
   .help .num{
-    font-family:'Fraunces', serif; font-size:2.2rem; color:var(--rose-soft);
+    font-family:'Fraunces', serif; font-size:2.2rem; color:var(--wine);
     white-space:nowrap;
   }
 
   /* ---------- rodape ---------- */
 footer{
-  border-top:1px solid var(--line);
+  background:var(--wine-deep);
   padding:46px 0 36px;
   text-align:center;
-  color:var(--cream-dim);
+  color:rgba(251,243,232,0.72);
   font-size:0.85rem;
 }
-footer .logo{ justify-content:center; margin-bottom:10px; color:var(--cream); }
+footer .logo{ justify-content:center; margin-bottom:10px; color:var(--bg); }
 footer .closing{
   font-family:'Fraunces', serif; font-style:italic; color:var(--rose-soft);
   font-size:1.05rem; margin:14px 0 20px;
@@ -371,9 +357,5 @@ footer .closing{
     padding:6px 8px;
     font-size:0.85rem;
   }
+  .cards{ grid-template-columns:1fr; }
 }
-
-
-
-
-
