@@ -14,8 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
     div.style.wordBreak = "break-word";
 
     if (remetente === "usuario") {
-      div.style.background = "var(--rose)";
-      div.style.color = "#2A1A18";
+      div.style.background = "var(--wine)";
+      div.style.color = "var(--bg)";
       div.style.alignSelf = "flex-end";
     } else {
       div.style.background = "var(--bg-soft-2)";
@@ -44,9 +44,12 @@ document.addEventListener("DOMContentLoaded", () => {
     mensagensBox.scrollTop = mensagensBox.scrollHeight;
 
     try {
-      const SUA_API_KEY_GROQ = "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"; 
+      // ATENÇÃO: manter uma chave de API direto no JavaScript do site deixa ela visível
+      // para qualquer pessoa que abrir o código da página. O ideal é essa chamada passar
+      // por um pequeno backend (ou função serverless) que guarda a chave em segredo.
+      const SUA_API_KEY_GROQ = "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";
       const url = "https://api.groq.com/openai/v1/chat/completions";
-      
+
       const promptComportamento = "Você é a assistente virtual acolhedora de um site de saúde mental voltado para mulheres chamado 'Entre nós, Mulheres'. Responda de forma empática, curta e humanizada. Se houver risco de vida, lembre sempre do CVV (188).";
 
       const dadosEnvio = {
@@ -59,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const resposta = await fetch(url, {
         method: "POST",
-        headers: { 
+        headers: {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${SUA_API_KEY_GROQ}`
         },
@@ -90,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Enter") enviarMensagem();
   });
 
-const quotes = [
+  const quotes = [
     "Você não precisa enfrentar isso sozinha.",
     "Cuidar da mente também é cuidar da vida.",
     "Você merece ser ouvida, acolhida e protegida.",
@@ -101,7 +104,7 @@ const quotes = [
   const quoteEl = document.getElementById('quote');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!prefersReducedMotion) {
+  if (quoteEl && !prefersReducedMotion) {
     setInterval(() => {
       quoteEl.classList.add('fade');
       setTimeout(() => {
@@ -112,9 +115,11 @@ const quotes = [
     }, 4500);
   }
 
-  // Fecha o menu mobile ao clicar em um link
-  document.querySelectorAll('nav.links a').forEach(link => {
+  // Fecha o menu mobile ao clicar em um link (caso um menu mobile seja adicionado depois)
+  document.querySelectorAll('nav.menu a').forEach(link => {
     link.addEventListener('click', () => {
-      document.getElementById('menu-toggle').checked = false;
+      const menuToggle = document.getElementById('menu-toggle');
+      if (menuToggle) menuToggle.checked = false;
     });
   });
+});
