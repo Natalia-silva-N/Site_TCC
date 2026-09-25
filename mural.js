@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function corAvatar(nome) {
-    const cores = ["var(--rose)", "var(--sage)", "var(--gold)", "var(--rose-soft)", "#B79AD9", "#E8A0BF"];
+    const cores = ["var(--wine)", "var(--sage)", "var(--gold)", "var(--rose)", "var(--wine-soft)", "var(--rose-soft)"];
     let hash = 0;
     for (let i = 0; i < nome.length; i++) {
       hash = nome.charCodeAt(i) + ((hash << 5) - hash);
@@ -140,6 +140,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const inicial = nomeExibido.trim().charAt(0).toUpperCase() || "A";
     const cor = corAvatar(nomeExibido);
     const qtdComentarios = (post.comentarios || []).filter((c) => !c.denunciado).length;
+    const fotoHTML = post.foto
+      ? `<img class="post-foto" src="${post.foto}" alt="Foto compartilhada por ${escapeHTML(nomeExibido)}">`
+      : "";
 
     card.innerHTML = `
       <div class="post-head">
@@ -150,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
       <div class="post-texto">${escapeHTML(post.texto)}</div>
-      ${post.foto ? <img class="post-foto" src="${post.foto}" alt="Foto compartilhada por ${escapeHTML(nomeExibido)}"> : ""}
+      ${fotoHTML}
       <div class="post-acoes">
         <button class="acao-btn curtir ${post.likedByMe ? "liked" : ""}" data-id="${post.id}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -184,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function criarComentarioHTML(postId, c) {
     if (c.denunciado) {
-      return <div class="comentario"><span class="conteudo-oculto">Comentário denunciado e oculto para revisão.</span></div>;
+      return `<div class="comentario"><span class="conteudo-oculto">Comentário denunciado e oculto para revisão.</span></div>`;
     }
     return `
       <div class="comentario">
@@ -236,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function enviarComentario(postId) {
-    const input = document.querySelector([data-comentario-input="${postId}"]);
+    const input = document.querySelector(`[data-comentario-input="${postId}"]`);
     if (!input) return;
     const texto = input.value.trim();
     if (!texto) return;
