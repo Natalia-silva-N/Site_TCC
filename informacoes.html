@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Informações — Entre nós, Mulheres</title>
-<link rel="stylesheet" href="page2.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.google.com/share?selection.family=Nunito:ital,wght@0,200..1000;1,200..1000" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Karla:wght@400;500;600;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="page1.css">
-
+<link rel="stylesheet" href="page5.css">
 </head>
 <body>
 
@@ -20,11 +19,10 @@
       <img src="imagens/logotype2.png" alt="Logo Entre nós, Mulheres" style="width: 40px; height: auto;">
       Entre nós, Mulheres!
     </a>
-
     <nav class="menu">
       <a href="index.html#inicio">Início</a>
-      <a href="informacoes.html">Conteúdos</a>
-      <a href="index.html#ajuda">Ajuda</a>
+      <a href="conteudos.html">Conteúdos</a>
+      <a href="ajuda.html">Ajuda</a>
     </nav>
   </div>
 </header>
@@ -34,113 +32,238 @@
     <div class="wrap">
       <span class="eyebrow">Informações</span>
       <h1>Conteúdos confiáveis sobre saúde mental</h1>
-      <p class="lede">Artigos e explicações sobre ansiedade, depressão e burnout — sintomas, causas e formas de tratamento, para informar e orientar.</p>
-
-      <div class="pesquisa-row">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-        <input type="text" placeholder="Buscar por tema (ex: sono, autoestima, ansiedade)">
-      </div>
-
-      <div class="filters">
-        <button class="filter-chip active">Todos</button>
-        <button class="filter-chip">Ansiedade</button>
-        <button class="filter-chip">Depressão</button>
-        <button class="filter-chip">Burnout</button>
-      </div>
+      <p class="lede">Explicações claras sobre ansiedade, depressão e burnout — sintomas, causas, tratamentos — e um calendário com as campanhas que ajudam a falar de saúde mental ao longo do ano.</p>
     </div>
   </section>
 
-  <section class="topicos">
+  <nav class="toc" aria-label="Nesta página">
     <div class="wrap">
-      <div class="condition-grid">
-        <!-- topico que fala da Ansiedade !-->
-        <div class="condition-card">
-          <span class="tag">Ansiedade</span>
-          <h3>Ansiedade</h3>
-          <p>Entenda o que é, como reconhecer e o que fazer.</p>
+      <a href="#ansiedade">Ansiedade</a>
+      <a href="#depressao">Depressão</a>
+      <a href="#burnout">Burnout</a>
+      <a href="#tratamento">Tratamento e orientações</a>
+      <a href="#datas">Datas de conscientização</a>
+    </div>
+  </nav>
 
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>O que é ansiedade</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>Principais sintomas</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>Causas e fatores de risco</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>Estratégias de controle e tratamento</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-
-        <!-- topico que fala da Depressão !-->
-        <div class="condition-card">
-          <span class="tag">Depressão</span>
-          <h3>Depressão</h3>
-          <p>Entenda o que é, como reconhecer e o que fazer.</p>
-
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>O que é depressão</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>Principais sintomas</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>Possíveis causas</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>Formas de tratamento e apoio</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-
-        <!-- topico que fala da Burnout !-->
-
-        <div class="condition-card">
-          <span class="tag">Burnout</span>
-          <h3>Burnout</h3>
-          <p>Entenda o que é, como reconhecer e o que fazer.</p>
-
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>O que é a síndrome de burnout</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>Sinais e sintomas</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>Principais causas relacionadas ao estresse</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-          <div class="topico-row">
-            <span class="label"><span class="dot"></span>Tratamentos e medidas de prevenção</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-
+  <!-- ===================== ANSIEDADE ===================== -->
+  <div class="topic" id="ansiedade">
+    <div class="wrap topic-grid">
+      <div class="topic-side">
+        <span class="tag">Ansiedade</span>
+        <h2>Quando a preocupação não desliga</h2>
+        <p>Entenda o que é, como reconhecer e o que fazer.</p>
       </div>
-
-      <div class="tratamento-faixa">
-        <h2>Formas de tratamento</h2>
-        <ul class="tratamento-lista">
-          <li>Psicoterapia</li>
-          <li>Acompanhamento psicológico e psiquiátrico</li>
-          <li>Hábitos saudáveis e autocuidado</li>
-          <li>Redes de apoio e suporte emocional</li>
-        </ul>
+      <div class="topic-body">
+        <div class="block">
+          <h3>O que é</h3>
+          <p>Sentir ansiedade é normal: ela é o alerta do corpo diante de algo importante ou ameaçador. O problema surge quando esse alerta fica ligado o tempo todo, é desproporcional à situação e começa a atrapalhar o sono, o trabalho, os estudos e os relacionamentos. Nesse caso, pode se tratar de um transtorno de ansiedade — e ele tem tratamento.</p>
+        </div>
+        <div class="block">
+          <h3>Principais sintomas</h3>
+          <ul class="dot-list">
+            <li>Preocupação excessiva e difícil de controlar</li>
+            <li>Inquietação e sensação de estar “no limite”</li>
+            <li>Coração acelerado, falta de ar, suor</li>
+            <li>Tensão muscular, dores de cabeça</li>
+            <li>Dificuldade para dormir</li>
+            <li>Dificuldade de concentração</li>
+            <li>Irritabilidade</li>
+            <li>Crises de pânico, com medo intenso e repentino</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Causas e fatores de risco</h3>
+          <p>Não há uma causa única. A ansiedade costuma surgir da combinação entre predisposição genética, períodos de estresse prolongado, experiências traumáticas, alterações hormonais e sobrecarga de responsabilidades. Para muitas mulheres, a dupla ou tripla jornada — trabalho, casa e cuidado com outras pessoas — pesa de forma especial.</p>
+        </div>
+        <div class="block">
+          <h3>Estratégias de controle e tratamento</h3>
+          <p>A psicoterapia, principalmente a terapia cognitivo-comportamental, é um dos caminhos mais indicados. Em alguns casos, o psiquiatra pode receitar medicação. No dia a dia, ajudam: respiração lenta, atividade física regular, sono em horários estáveis e redução de cafeína. <a href="autocuidado.html" style="color:var(--wine); font-weight:600;">Veja práticas de autocuidado</a>.</p>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+
+  <!-- ===================== DEPRESSÃO ===================== -->
+  <div class="topic alt" id="depressao">
+    <div class="wrap topic-grid">
+      <div class="topic-side">
+        <span class="tag">Depressão</span>
+        <h2>Mais do que tristeza</h2>
+        <p>Entenda o que é, como reconhecer e o que fazer.</p>
+      </div>
+      <div class="topic-body">
+        <div class="block">
+          <h3>O que é</h3>
+          <p>A depressão é um transtorno de humor que afeta o modo de sentir, pensar e agir. Não é fraqueza, falta de fé nem “frescura”. Diferente de um dia ruim, ela persiste: tristeza profunda ou perda de interesse pelas coisas, durante pelo menos duas semanas, com prejuízo na vida diária.</p>
+        </div>
+        <div class="block">
+          <h3>Principais sintomas</h3>
+          <ul class="dot-list">
+            <li>Tristeza ou vazio quase todos os dias</li>
+            <li>Perda de interesse e de prazer</li>
+            <li>Cansaço constante, sem energia</li>
+            <li>Alterações no sono (dormir demais ou de menos)</li>
+            <li>Mudanças no apetite e no peso</li>
+            <li>Sentimento de culpa ou de inutilidade</li>
+            <li>Dificuldade de concentração e de decisão</li>
+            <li>Pensamentos de morte ou de se machucar</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Possíveis causas</h3>
+          <p>Fatores biológicos e genéticos, perdas e eventos marcantes, estresse crônico, violência e isolamento podem contribuir. Mudanças hormonais também importam: o pós-parto, a síndrome pré-menstrual intensa e a menopausa são momentos em que as mulheres ficam mais vulneráveis e merecem atenção.</p>
+        </div>
+        <div class="block">
+          <h3>Formas de tratamento e apoio</h3>
+          <p>O tratamento combina, conforme cada caso, psicoterapia e, quando indicado, antidepressivos prescritos por psiquiatra. Apoio de família e amigos, rotina de sono, movimento e alimentação ajudam na recuperação. A melhora costuma ser gradual — e pedir ajuda é o primeiro passo.</p>
+        </div>
+        <p class="aviso-faixa"><strong>Se surgirem pensamentos de morte ou de se machucar,</strong> ligue para o CVV no <strong>188</strong> (24h, gratuito) ou procure o pronto-atendimento mais próximo. Você não precisa esperar piorar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BURNOUT ===================== -->
+  <div class="topic" id="burnout">
+    <div class="wrap topic-grid">
+      <div class="topic-side">
+        <span class="tag">Burnout</span>
+        <h2>Quando o esgotamento vem do trabalho</h2>
+        <p>Entenda o que é, como reconhecer e o que fazer.</p>
+      </div>
+      <div class="topic-body">
+        <div class="block">
+          <h3>O que é a síndrome de burnout</h3>
+          <p>É um estado de esgotamento físico e emocional ligado ao estresse crônico no trabalho, reconhecido pela Organização Mundial da Saúde como fenômeno ocupacional. Não se resolve com um fim de semana de descanso: a exaustão volta assim que a rotina recomeça.</p>
+        </div>
+        <div class="block">
+          <h3>Sinais e sintomas</h3>
+          <ul class="dot-list">
+            <li>Exaustão extrema, mesmo após descansar</li>
+            <li>Distanciamento, cinismo ou irritação com o trabalho</li>
+            <li>Sensação de baixa eficiência e de “nada do que faço adianta”</li>
+            <li>Dores de cabeça, problemas de estômago</li>
+            <li>Insônia e dificuldade de concentração</li>
+            <li>Vontade de se isolar</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Principais causas relacionadas ao estresse</h3>
+          <p>Carga de trabalho excessiva, metas inalcançáveis, falta de reconhecimento, pouca autonomia, assédio e ambientes sem limites entre vida pessoal e profissional. Para muitas mulheres, o acúmulo com o trabalho doméstico e o cuidado de outras pessoas intensifica o desgaste.</p>
+        </div>
+        <div class="block">
+          <h3>Tratamentos e medidas de prevenção</h3>
+          <p>O cuidado inclui acompanhamento psicológico e, quando necessário, médico — às vezes com afastamento do trabalho. Na prevenção, ajudam: definir limites de horário, fazer pausas reais, conversar com a liderança sobre a carga de trabalho, manter vida social e atividades que não tenham a ver com produtividade.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TRATAMENTO ===================== -->
+  <div class="topic alt" id="tratamento">
+    <div class="wrap topic-grid">
+      <div class="topic-side">
+        <span class="tag">Tratamento e orientações</span>
+        <h2>Formas de cuidar</h2>
+        <p>Os caminhos se complementam. Um profissional pode indicar a combinação certa para você.</p>
+      </div>
+      <div class="topic-body" style="max-width:none;">
+        <dl class="def">
+          <div class="def-row">
+            <dt>Psicoterapia</dt>
+            <dd>Conversas regulares com psicólogo(a) para entender emoções e pensamentos e desenvolver formas de lidar com eles. Pode ser gratuita pelo SUS ou em clínicas-escola.</dd>
+          </div>
+          <div class="def-row">
+            <dt>Acompanhamento psiquiátrico</dt>
+            <dd>O psiquiatra é médico: avalia o quadro, faz diagnóstico e pode prescrever medicação. Nunca interrompa ou troque remédios por conta própria.</dd>
+          </div>
+          <div class="def-row">
+            <dt>Hábitos saudáveis e autocuidado</dt>
+            <dd>Sono regular, alimentação, movimento, pausas e tempo para o que dá prazer. Não substituem o tratamento, mas sustentam a recuperação.</dd>
+          </div>
+          <div class="def-row">
+            <dt>Redes de apoio</dt>
+            <dd>Família, amigas, grupos e comunidades. Contar o que está sentindo para alguém de confiança diminui o peso de carregar tudo sozinha.</dd>
+          </div>
+          <div class="def-row">
+            <dt>Quando buscar ajuda</dt>
+            <dd>Se o sofrimento dura semanas, atrapalha a rotina ou traz pensamentos de se machucar. Em caso de crise, ligue 188 (CVV) ou 192 (SAMU).</dd>
+          </div>
+        </dl>
+        <div class="next-links">
+          <a class="btn btn-primary" href="acompanhamento.html">Como começar o acompanhamento</a>
+          <a class="btn btn-ghost" href="ajuda.html">Onde buscar ajuda</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DATAS ===================== -->
+  <div class="topic" id="datas">
+    <div class="wrap topic-grid">
+      <div class="topic-side">
+        <span class="tag">Datas de conscientização</span>
+        <h2>Um calendário para falar de saúde mental</h2>
+        <p>Campanhas ao longo do ano que lembram a sociedade de cuidar, acolher e quebrar o silêncio.</p>
+      </div>
+      <div class="topic-body" style="max-width:none;">
+        <ol class="timeline">
+
+          <li class="tl-item" style="--c:#CDBFA9;">
+            <div class="tl-date">Janeiro<small>mês inteiro</small></div>
+            <div class="tl-body">
+              <h3>Janeiro Branco</h3>
+              <p>Campanha brasileira dedicada à saúde mental e emocional. O início do ano, com suas promessas e cobranças, é um bom momento para refletir sobre como estamos e o que queremos cuidar.</p>
+              <p class="how"><strong>Como participar:</strong> converse sobre emoções, marque aquela consulta que você vem adiando e revise o que sobrecarrega sua rotina.</p>
+            </div>
+          </li>
+
+          <li class="tl-item" style="--c:var(--rose);">
+            <div class="tl-date">Maio<small>mês inteiro</small></div>
+            <div class="tl-body">
+              <h3>Maio Furta-Cor</h3>
+              <p>Chama atenção para a saúde mental no período da gestação e do pós-parto. Tristeza intensa, ansiedade e exaustão nesse momento podem ser sinais de depressão pós-parto e merecem acolhimento, não julgamento.</p>
+              <p class="how"><strong>Como participar:</strong> ofereça escuta a mães e gestantes ao seu redor e, se for você, procure o pré-natal ou a equipe de saúde para falar sobre o que sente.</p>
+            </div>
+          </li>
+
+          <li class="tl-item" style="--c:#A58BB5;">
+            <div class="tl-date">Agosto<small>mês inteiro</small></div>
+            <div class="tl-body">
+              <h3>Agosto Lilás</h3>
+              <p>Mês de conscientização sobre o enfrentamento à violência contra a mulher, lembrando a Lei Maria da Penha. A violência deixa marcas profundas na saúde mental, como ansiedade, depressão e estresse pós-traumático.</p>
+              <p class="how"><strong>Como participar:</strong> informe-se sobre os tipos de violência. Em caso de violência, ligue <strong>180</strong> (Central de Atendimento à Mulher) ou <strong>190</strong>, se houver risco imediato.</p>
+            </div>
+          </li>
+
+          <li class="tl-item" style="--c:#D4A12A;">
+            <div class="tl-date">Setembro<small>10 de setembro: Dia Mundial de Prevenção ao Suicídio</small></div>
+            <div class="tl-body">
+              <h3>Setembro Amarelo</h3>
+              <p>Campanha de prevenção ao suicídio. A principal mensagem é que falar sobre o assunto salva vidas: a maioria dos casos pode ser prevenida com escuta, acolhimento e acesso a tratamento.</p>
+              <p class="how"><strong>Como participar:</strong> pergunte a quem você ama como está de verdade, sem julgar. Se você precisa conversar, o CVV atende no <strong>188</strong>, 24h, gratuitamente.</p>
+            </div>
+          </li>
+
+          <li class="tl-item" style="--c:var(--sage);">
+            <div class="tl-date">10 de outubro<small>todo ano</small></div>
+            <div class="tl-body">
+              <h3>Dia Mundial da Saúde Mental</h3>
+              <p>Data internacional para ampliar o debate sobre saúde mental e defender o acesso a cuidado de qualidade para todas as pessoas, em todos os lugares.</p>
+              <p class="how"><strong>Como participar:</strong> compartilhe informação confiável, converse com colegas e familiares e use o <a href="mural.html" style="color:var(--wine); font-weight:600;">Mural</a> para deixar uma palavra de apoio.</p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="faixa-section">
+    <div class="wrap">
+      <p class="aviso-faixa">Este conteúdo é informativo e não substitui avaliação profissional nem serve para diagnóstico. Se estiver em sofrimento, procure um psicólogo ou médico. Em crise, ligue <strong>188</strong> (CVV) ou <strong>192</strong> (SAMU). <a href="ajuda.html">Ver todos os canais de ajuda</a>.</p>
+    </div>
+  </div>
 </main>
 
 <footer>
