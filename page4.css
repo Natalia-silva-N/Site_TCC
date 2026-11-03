@@ -134,3 +134,15 @@
     font-size:0.9rem;
     color:var(--cream-dim);
   }
+
+/* ---------- responsividade da página de ajuda ---------- */
+@media (max-width:640px){
+  .emergencia-card{ padding:22px 18px; }
+  .emergencia-card .num{ font-size:2rem; }
+  .recurso-card{ padding:22px 20px; gap:18px; }
+  .recurso-card h3{ font-size:1.12rem; }
+  .recurso-card .btn{ align-self:stretch; justify-content:center; white-space:normal; text-align:center; }
+  .contato-list li{ align-items:flex-start; }
+  .contato-list li svg{ margin-top:3px; }
+  .aviso-faixa{ padding:18px 20px; }
+}
