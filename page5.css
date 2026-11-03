@@ -82,7 +82,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
 
 @media (max-width:640px){ .toc{ top:0; position:static; } }
 
-/* ---------- tópicos editoriais  ---------- */
+/* ---------- tópicos editoriais (sem cards) ---------- */
 .topic{
   padding:68px 0;
   border-bottom:1px solid var(--line);
@@ -576,3 +576,25 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
   gap:12px;
   margin-top:26px;
 }
+
+/* ---------- destaque automático e nota de fonte ---------- */
+.tl-badge{
+  display:inline-block;
+  margin-bottom:8px;
+  padding:3px 12px;
+  border-radius:100px;
+  background:rgba(110,36,57,0.1);
+  color:var(--wine);
+  font-size:0.76rem;
+  font-weight:700;
+}
+.fonte-nota{
+  margin:34px 0 0;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  font-size:0.85rem;
+  line-height:1.6;
+  color:var(--cream-dim);
+}
+.maps-row{ display:flex; flex-wrap:wrap; gap:10px; }
+.maps-row .btn{ padding:10px 20px; font-size:0.88rem; }
