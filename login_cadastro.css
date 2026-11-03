@@ -81,3 +81,10 @@ p {
 a {
     color: #3B2A22;
 }
+
+@media (max-width:420px){
+  body{ padding:16px; align-items:flex-start; }
+  .container{ width:100%; max-width:400px; }
+  main{ width:100%; padding:24px 20px; }
+  .logo h1{ font-size:20px; }
+}
