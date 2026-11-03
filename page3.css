@@ -250,3 +250,14 @@
   border-radius:12px; 
   padding:12px 16px;
 }
+
+/* ---------- responsividade do mural ---------- */
+@media (max-width:640px){
+  .mural-layout{ padding:24px 0 56px; gap:20px; }
+  .regras-box, .novo-post{ padding:20px 18px; }
+  .post-card{ padding:18px 16px; }
+  .post-acoes{ gap:8px; flex-wrap:wrap; }
+  .novo-post .btn{ align-self:stretch; justify-content:center; }
+  .novo-comentario input{ min-width:0; }
+  .foto-preview{ max-width:100%; }
+}
