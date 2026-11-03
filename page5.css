@@ -48,7 +48,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
   .page-hero-photo{ order:-1; }
 }
 
-/* ---------- índice fixo (atalhos) ---------- */
+/* ---------- índice fixo  ---------- */
 .toc{
   position:sticky;
   top:74px;
@@ -82,7 +82,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
 
 @media (max-width:640px){ .toc{ top:0; position:static; } }
 
-/* ---------- tópicos editoriais (sem cards) ---------- */
+/* ---------- tópicos ---------- */
 .topic{
   padding:68px 0;
   border-bottom:1px solid var(--line);
@@ -157,7 +157,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
   .dot-list{ grid-template-columns:1fr; }
 }
 
-/* ---------- lista de definição (tratamentos) ---------- */
+/* ---------- lista de tratamentos ---------- */
 .def{ margin:0; }
 .def-row{
   display:grid;
@@ -178,7 +178,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
   .def-row{ grid-template-columns:1fr; gap:6px; }
 }
 
-/* ---------- calendário de datas (linha do tempo) ---------- */
+/* ---------- calendário linha do tempo das datas ---------- */
 .timeline{ list-style:none; margin:0; padding:0; position:relative; }
 .timeline::before{
   content:"";
@@ -255,7 +255,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
 }
 .faixa-section{ padding:56px 0 72px; }
 
-/* ---------- linhas de item (autocuidado / passos) ---------- */
+/* ---------- linhas de item como autocuidado / passos ---------- */
 .row-item{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -598,3 +598,16 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
 }
 .maps-row{ display:flex; flex-wrap:wrap; gap:10px; }
 .maps-row .btn{ padding:10px 20px; font-size:0.88rem; }
+
+/* ---------- no celular ---------- */
+@media (max-width:640px){
+  .page-hero{ padding:36px 0 32px; }
+  .row-item h3{ font-size:1.2rem; }
+  .breath-ring{ width:220px; height:220px; }
+  .breath-circle{ width:150px; height:150px; }
+  .aviso-faixa{ padding:18px 20px; }
+  .faq summary{ font-size:1.02rem; }
+  .prompt-text{ min-height:5em; }
+  .next-links .btn, .maps-row .btn{ flex:1 1 100%; justify-content:center; text-align:center; }
+  .tl-body h3{ font-size:1.15rem; }
+}
