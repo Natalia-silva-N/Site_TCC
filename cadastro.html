@@ -19,7 +19,7 @@
         <main>
             <h2>Criar uma conta</h2>
 
-            <form>
+            <form id="form-cadastro">
                 <label for="nome">Nome:</label>
                 <input type="text" id="nome" name="nome" required>
 
@@ -27,12 +27,18 @@
                 <input type="email" id="email" name="email" required>
 
                 <label for="senha">Senha:</label>
-                <input type="password" id="senha" name="senha" required>
+                <input type="password" id="senha" name="senha" minlength="6" required>
 
                 <label for="confirmarSenha">Confirmar senha:</label>
                 <input type="password" id="confirmarSenha" name="confirmarSenha" required>
 
+                <label style="display:block; margin-top:10px;">
+                    <input type="checkbox" id="termos" required>
+                    Li e concordo com os termos de uso e a política de privacidade.
+                </label>
+
                 <button type="submit">Cadastrar</button>
+                <p id="mensagem" style="color:#a33;"></p>
             </form>
 
             <p>Já possui uma conta?</p>
@@ -41,5 +47,49 @@
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const db = window.supabase.createClient(
+            "https://rexqnbpveegyfdmbslbo.supabase.co",
+            "sb_publishable_xxtlBJ_8LX55897vcVh0Eg_kJ94d_vY"
+        );
+
+        document.getElementById("form-cadastro").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById("mensagem");
+            msg.style.color = "#a33";
+            msg.textContent = "";
+
+            const nome = document.getElementById("nome").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("senha").value;
+            const confirmar = document.getElementById("confirmarSenha").value;
+
+            if (password !== confirmar) {
+                msg.textContent = "As senhas não são iguais.";
+                return;
+            }
+
+            const { data, error } = await db.auth.signUp({
+                email,
+                password,
+                options: { data: { nome } }
+            });
+
+            if (error) {
+                msg.textContent = error.message.includes("already")
+                    ? "Este e-mail já está cadastrado."
+                    : "Não foi possível cadastrar: " + error.message;
+                return;
+            }
+
+            if (data.session) {
+                window.location.href = "mural.html";
+            } else {
+                msg.style.color = "#2a7";
+                msg.textContent = "Cadastro feito! Confirme seu e-mail para entrar.";
+            }
+        });
+    </script>
 </body>
 </html>
