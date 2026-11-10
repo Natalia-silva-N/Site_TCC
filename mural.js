@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   async function render(idParaReabrirComentarios) {
     const { data: posts, error } = await db
       .from("posts")
-      .select(", comments(), likes(user_id)")
+      .select("*, comments(*), likes(user_id)")
       .order("criado_em", { ascending: false });
 
     if (error) {
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const likes = post.likes || [];
     const likedByMe = usuario ? likes.some((l) => l.user_id === usuario.id) : false;
     const fotoHTML = post.foto_url
-      ? <img class="post-foto" src="${escapeHTML(post.foto_url)}" alt="Foto compartilhada por ${escapeHTML(nomeExibido)}">
+      ? `<img class="post-foto" src="${escapeHTML(post.foto_url)}" alt="Foto compartilhada por ${escapeHTML(nomeExibido)}">`
       : "";
 
     card.innerHTML = `
@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function criarComentarioHTML(postId, c) {
     if (c.denunciado) {
-      return <div class="comentario"><span class="conteudo-oculto">Comentário denunciado e oculto para revisão.</span></div>;
+      return `<div class="comentario"><span class="conteudo-oculto">Comentário denunciado e oculto para revisão.</span></div>`;
     }
     return `
       <div class="comentario">
@@ -226,7 +226,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   async function enviarComentario(postId) {
     if (!exigirLogin()) return;
-    const input = document.querySelector([data-comentario-input="${postId}"]);
+    const input = document.querySelector(`[data-comentario-input="${postId}"]`);
     if (!input) return;
     const texto = input.value.trim();
     if (!texto) return;
@@ -318,7 +318,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       let fotoUrl = null;
       if (fotoBlob) {
-        const caminho = ${usuario.id}/${Date.now()}.jpg;
+        const caminho = `${usuario.id}/${Date.now()}.jpg`;
         const { error: upErr } = await db.storage
           .from("fotos")
           .upload(caminho, fotoBlob, { contentType: "image/jpeg" });
