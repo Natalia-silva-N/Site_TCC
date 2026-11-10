@@ -396,3 +396,45 @@ footer .closing{
   .card{ padding:22px 18px; }
   footer{ padding:36px 0 28px; }
 }
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:40px;
+  text-align:left;
+  padding-bottom:34px;
+  border-bottom:1px solid rgba(251,243,232,0.18);
+}
+.footer-grid h4{
+  font-family:'Fraunces', serif;
+  font-weight:500;
+  font-size:1.02rem;
+  color:var(--bg);
+  margin:0 0 14px;
+}
+.footer-grid ul{
+  list-style:none;
+  margin:0; padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.footer-grid a{
+  color:rgba(251,243,232,0.72);
+  text-decoration:none;
+  transition:color .2s ease;
+}
+.footer-grid a:hover{ color:var(--rose-soft); }
+.footer-brand .logo{ justify-content:flex-start; margin-bottom:6px; }
+.footer-brand .closing{ margin:10px 0 12px; }
+.footer-brand p{ max-width:34ch; }
+.footer-orient{ margin:14px 0 0; font-size:0.82rem; }
+.footer-bottom{ padding-top:22px; text-align:center; font-size:0.8rem; }
+.footer-bottom p{ margin:0 0 4px; }
+
+@media (max-width:860px){
+  .footer-grid{ grid-template-columns:1fr 1fr; gap:30px; }
+  .footer-brand{ grid-column:1 / -1; }
+}
+@media (max-width:480px){
+  .footer-grid{ grid-template-columns:1fr; }
+}
