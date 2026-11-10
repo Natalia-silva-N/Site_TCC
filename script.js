@@ -44,9 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
     mensagensBox.scrollTop = mensagensBox.scrollHeight;
 
     try {
-      // ATENÇÃO: manter uma chave de API direto no JavaScript do site deixa ela visível
-      // para qualquer pessoa que abrir o código da página. O ideal é essa chamada passar
-      // por um pequeno backend (ou função serverless) que guarda a chave em segredo.
       const SUA_API_KEY_GROQ = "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";
       const url = "https://api.groq.com/openai/v1/chat/completions";
 
@@ -115,7 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 4500);
   }
 
-  // Fecha o menu mobile ao clicar em um link (caso um menu mobile seja adicionado depois)
   document.querySelectorAll('nav.menu a').forEach(link => {
     link.addEventListener('click', () => {
       const menuToggle = document.getElementById('menu-toggle');
