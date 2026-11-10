@@ -1,5 +1,7 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const STORAGE_KEY = "mural_posts_v1";
+document.addEventListener("DOMContentLoaded", async () => {
+  const SUPABASE_URL = "https://rexqnbpveegyfdmbslbo.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_xxtlBJ_8LX55897vcVh0Eg_kJ94d_vY";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const feedEl = document.getElementById("feed");
   const nomeInput = document.getElementById("post-nome");
@@ -11,13 +13,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!feedEl) return;
 
-  let fotoAtual = null;
+  let fotoBlob = null;
+  let usuario = null;
 
-  // ---------- utilidades ----------
-  function uid() {
-    return "id_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+  // ---------- sessão ----------
+  async function carregarUsuario() {
+    const { data } = await db.auth.getSession();
+    usuario = data.session ? data.session.user : null;
+    const menu = document.querySelector(".menu");
+    if (menu && !document.getElementById("link-sessao")) {
+      const a = document.createElement("a");
+      a.id = "link-sessao";
+      if (usuario) {
+        a.href = "#";
+        a.textContent = "Sair";
+        a.addEventListener("click", async (e) => {
+          e.preventDefault();
+          await db.auth.signOut();
+          location.reload();
+        });
+      } else {
+        a.href = "login.html";
+        a.textContent = "Entrar";
+      }
+      menu.appendChild(a);
+    }
+    if (usuario && nomeInput && !nomeInput.value) {
+      nomeInput.value = (usuario.user_metadata && usuario.user_metadata.nome) || "";
+    }
   }
 
+  function exigirLogin() {
+    if (usuario) return true;
+    alert("Você precisa entrar na sua conta para fazer isso.");
+    window.location.href = "login.html";
+    return false;
+  }
+
+  // ---------- utilidades ----------
   function escapeHTML(str) {
     const div = document.createElement("div");
     div.textContent = str == null ? "" : String(str);
@@ -40,80 +73,27 @@ document.addEventListener("DOMContentLoaded", () => {
     return cores[Math.abs(hash) % cores.length];
   }
 
-  // ---------- armazenamento ----------
-  function seedPosts() {
-    return [
-      {
-        id: uid(),
-        nome: "Marina",
-        texto: "Hoje foi um dia difícil, mas consegui sair de casa e tomar um pouco de sol. Pequenas vitórias também contam.",
-        foto: null,
-        data: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
-        likes: 4,
-        likedByMe: false,
-        denunciado: false,
-        comentarios: []
-      },
-      {
-        id: uid(),
-        nome: "Camila",
-        texto: "Alguém mais sente que setembro é um mês pra parar e olhar pra dentro? Vim aqui só pra lembrar que vocês não estão sozinhas.",
-        foto: null,
-        data: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(),
-        likes: 7,
-        likedByMe: false,
-        denunciado: false,
-        comentarios: [
-          {
-            id: uid(),
-            nome: "Beatriz",
-            texto: "Precisava ler isso hoje, obrigada.",
-            data: new Date(Date.now() - 1000 * 60 * 60 * 20).toISOString(),
-            denunciado: false
-          }
-        ]
-      }
-    ];
-  }
-
-  function loadPosts() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        const seed = seedPosts();
-        savePosts(seed);
-        return seed;
-      }
-      return JSON.parse(raw);
-    } catch (e) {
-      console.error("Erro ao carregar posts do mural:", e);
-      return [];
-    }
-  }
-
-  function savePosts(posts) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-    } catch (e) {
-      console.error("Erro ao salvar posts do mural:", e);
-      alert("Não foi possível salvar o post. O armazenamento local pode estar cheio.");
-    }
-  }
-
   // ---------- renderização ----------
-  function render(idParaReabrirComentarios) {
-    const posts = loadPosts();
+  async function render(idParaReabrirComentarios) {
+    const { data: posts, error } = await db
+      .from("posts")
+      .select(", comments(), likes(user_id)")
+      .order("criado_em", { ascending: false });
+
+    if (error) {
+      console.error(error);
+      feedEl.innerHTML = '<p class="feed-vazio">Não foi possível carregar o mural agora.</p>';
+      return;
+    }
+
     feedEl.innerHTML = "";
 
-    if (posts.length === 0) {
+    if (!posts || posts.length === 0) {
       feedEl.innerHTML = '<p class="feed-vazio">Ainda não há posts. Seja a primeira a compartilhar algo!</p>';
       return;
     }
 
-    posts
-      .slice()
-      .reverse()
-      .forEach((post) => feedEl.appendChild(criarPostEl(post)));
+    posts.forEach((post) => feedEl.appendChild(criarPostEl(post)));
 
     if (idParaReabrirComentarios) {
       const el = document.getElementById("comentarios-" + idParaReabrirComentarios);
@@ -139,9 +119,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const nomeExibido = post.nome || "Anônima";
     const inicial = nomeExibido.trim().charAt(0).toUpperCase() || "A";
     const cor = corAvatar(nomeExibido);
-    const qtdComentarios = (post.comentarios || []).filter((c) => !c.denunciado).length;
-    const fotoHTML = post.foto
-      ? `<img class="post-foto" src="${post.foto}" alt="Foto compartilhada por ${escapeHTML(nomeExibido)}">`
+    const comentarios = (post.comments || [])
+      .slice()
+      .sort((a, b) => new Date(a.criado_em) - new Date(b.criado_em));
+    const qtdComentarios = comentarios.filter((c) => !c.denunciado).length;
+    const likes = post.likes || [];
+    const likedByMe = usuario ? likes.some((l) => l.user_id === usuario.id) : false;
+    const fotoHTML = post.foto_url
+      ? <img class="post-foto" src="${escapeHTML(post.foto_url)}" alt="Foto compartilhada por ${escapeHTML(nomeExibido)}">
       : "";
 
     card.innerHTML = `
@@ -149,17 +134,17 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="avatar" style="background:${cor}">${escapeHTML(inicial)}</div>
         <div class="post-meta">
           <div class="nome">${escapeHTML(nomeExibido)}</div>
-          <div class="data">${formatarData(post.data)}</div>
+          <div class="data">${formatarData(post.criado_em)}</div>
         </div>
       </div>
       <div class="post-texto">${escapeHTML(post.texto)}</div>
       ${fotoHTML}
       <div class="post-acoes">
-        <button class="acao-btn curtir ${post.likedByMe ? "liked" : ""}" data-id="${post.id}">
+        <button class="acao-btn curtir ${likedByMe ? "liked" : ""}" data-id="${post.id}" data-liked="${likedByMe}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M12 20s-7-4.4-9.5-9A5.5 5.5 0 0112 5a5.5 5.5 0 019.5 6c-2.5 4.6-9.5 9-9.5 9z"/>
           </svg>
-          <span>${post.likes || 0}</span>
+          <span>${likes.length}</span>
         </button>
         <button class="acao-btn comentar" data-id="${post.id}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -175,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </button>
       </div>
       <div class="comentarios" id="comentarios-${post.id}">
-        ${(post.comentarios || []).map((c) => criarComentarioHTML(post.id, c)).join("")}
+        ${comentarios.map((c) => criarComentarioHTML(post.id, c)).join("")}
         <div class="novo-comentario">
           <input type="text" placeholder="Escreva um comentário..." data-comentario-input="${post.id}">
           <button data-comentario-enviar="${post.id}">Enviar</button>
@@ -187,11 +172,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function criarComentarioHTML(postId, c) {
     if (c.denunciado) {
-      return `<div class="comentario"><span class="conteudo-oculto">Comentário denunciado e oculto para revisão.</span></div>`;
+      return <div class="comentario"><span class="conteudo-oculto">Comentário denunciado e oculto para revisão.</span></div>;
     }
     return `
       <div class="comentario">
-        <span class="nome">${escapeHTML(c.nome || "Anônima")}</span>
+        <span class="nome">Anônima</span>
         <span class="texto">${escapeHTML(c.texto)}</span>
         <br>
         <button class="denunciar-comentario" data-post="${postId}" data-comentario="${c.id}">Denunciar</button>
@@ -200,14 +185,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---------- ações ----------
-  function toggleCurtir(id) {
-    const posts = loadPosts();
-    const post = posts.find((p) => p.id === id);
-    if (!post) return;
-    post.likedByMe = !post.likedByMe;
-    post.likes = (post.likes || 0) + (post.likedByMe ? 1 : -1);
-    if (post.likes < 0) post.likes = 0;
-    savePosts(posts);
+  async function toggleCurtir(id, jaCurtiu) {
+    if (!exigirLogin()) return;
+    let error;
+    if (jaCurtiu) {
+      ({ error } = await db.from("likes").delete().eq("post_id", id).eq("user_id", usuario.id));
+    } else {
+      ({ error } = await db.from("likes").insert({ post_id: id }));
+    }
+    if (error) console.error(error);
     render();
   }
 
@@ -216,52 +202,47 @@ document.addEventListener("DOMContentLoaded", () => {
     if (el) el.classList.toggle("aberto");
   }
 
-  function denunciarPost(id) {
+  async function denunciarPost(id) {
+    if (!exigirLogin()) return;
     if (!confirm("Tem certeza que deseja denunciar este post? Ele ficará oculto para revisão.")) return;
-    const posts = loadPosts();
-    const post = posts.find((p) => p.id === id);
-    if (!post) return;
-    post.denunciado = true;
-    savePosts(posts);
+    const { error } = await db.rpc("denunciar_post", { pid: Number(id) });
+    if (error) {
+      console.error(error);
+      alert("Não foi possível denunciar agora.");
+    }
     render();
   }
 
-  function denunciarComentario(postId, comentarioId) {
+  async function denunciarComentario(postId, comentarioId) {
+    if (!exigirLogin()) return;
     if (!confirm("Tem certeza que deseja denunciar este comentário? Ele ficará oculto para revisão.")) return;
-    const posts = loadPosts();
-    const post = posts.find((p) => p.id === postId);
-    if (!post) return;
-    const comentario = (post.comentarios || []).find((c) => c.id === comentarioId);
-    if (!comentario) return;
-    comentario.denunciado = true;
-    savePosts(posts);
+    const { error } = await db.rpc("denunciar_comentario", { cid: Number(comentarioId) });
+    if (error) {
+      console.error(error);
+      alert("Não foi possível denunciar agora.");
+    }
     render(postId);
   }
 
-  function enviarComentario(postId) {
-    const input = document.querySelector(`[data-comentario-input="${postId}"]`);
+  async function enviarComentario(postId) {
+    if (!exigirLogin()) return;
+    const input = document.querySelector([data-comentario-input="${postId}"]);
     if (!input) return;
     const texto = input.value.trim();
     if (!texto) return;
-    const posts = loadPosts();
-    const post = posts.find((p) => p.id === postId);
-    if (!post) return;
-    if (!post.comentarios) post.comentarios = [];
-    post.comentarios.push({
-      id: uid(),
-      nome: "Anônima",
-      texto,
-      data: new Date().toISOString(),
-      denunciado: false
-    });
-    savePosts(posts);
+    const { error } = await db.from("comments").insert({ post_id: Number(postId), texto });
+    if (error) {
+      console.error(error);
+      alert("Não foi possível enviar o comentário.");
+      return;
+    }
     render(postId);
   }
 
   // ---------- eventos do feed (delegação) ----------
   feedEl.addEventListener("click", (e) => {
     const curtirBtn = e.target.closest(".curtir");
-    if (curtirBtn) return toggleCurtir(curtirBtn.dataset.id);
+    if (curtirBtn) return toggleCurtir(curtirBtn.dataset.id, curtirBtn.dataset.liked === "true");
 
     const comentarBtn = e.target.closest(".comentar");
     if (comentarBtn) return toggleComentarios(comentarBtn.dataset.id);
@@ -303,10 +284,16 @@ document.addEventListener("DOMContentLoaded", () => {
           canvas.height = img.height * escala;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          fotoAtual = canvas.toDataURL("image/jpeg", 0.82);
-          fotoPreview.src = fotoAtual;
-          fotoPreview.hidden = false;
-          fotoPreviewNome.textContent = file.name;
+          canvas.toBlob(
+            (blob) => {
+              fotoBlob = blob;
+              fotoPreview.src = URL.createObjectURL(blob);
+              fotoPreview.hidden = false;
+              fotoPreviewNome.textContent = file.name;
+            },
+            "image/jpeg",
+            0.82
+          );
         };
         img.src = ev.target.result;
       };
@@ -316,7 +303,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- publicar novo post ----------
   if (enviarBtn) {
-    enviarBtn.addEventListener("click", () => {
+    enviarBtn.addEventListener("click", async () => {
+      if (!exigirLogin()) return;
+
       const nome = nomeInput.value.trim();
       const texto = textoInput.value.trim();
 
@@ -325,30 +314,47 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const posts = loadPosts();
-      posts.push({
-        id: uid(),
+      enviarBtn.disabled = true;
+
+      let fotoUrl = null;
+      if (fotoBlob) {
+        const caminho = ${usuario.id}/${Date.now()}.jpg;
+        const { error: upErr } = await db.storage
+          .from("fotos")
+          .upload(caminho, fotoBlob, { contentType: "image/jpeg" });
+        if (upErr) {
+          console.error(upErr);
+          alert("Não foi possível enviar a foto.");
+          enviarBtn.disabled = false;
+          return;
+        }
+        fotoUrl = db.storage.from("fotos").getPublicUrl(caminho).data.publicUrl;
+      }
+
+      const { error } = await db.from("posts").insert({
         nome: nome || "Anônima",
         texto,
-        foto: fotoAtual,
-        data: new Date().toISOString(),
-        likes: 0,
-        likedByMe: false,
-        denunciado: false,
-        comentarios: []
+        foto_url: fotoUrl
       });
-      savePosts(posts);
 
-      nomeInput.value = "";
+      enviarBtn.disabled = false;
+
+      if (error) {
+        console.error(error);
+        alert("Não foi possível publicar o post.");
+        return;
+      }
+
       textoInput.value = "";
       fotoInput.value = "";
       fotoPreview.hidden = true;
       fotoPreviewNome.textContent = "";
-      fotoAtual = null;
+      fotoBlob = null;
 
       render();
     });
   }
 
+  await carregarUsuario();
   render();
 });
