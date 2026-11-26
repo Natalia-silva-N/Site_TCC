@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!input || !botao || !mensagensBox) return;
 
+  const historico = [];
+
   function adicionarMensagem(texto, remetente) {
     const div = document.createElement("div");
     div.style.padding = "10px 14px";
@@ -44,16 +46,17 @@ document.addEventListener("DOMContentLoaded", () => {
     mensagensBox.scrollTop = mensagensBox.scrollHeight;
 
     try {
-      const SUA_API_KEY_GROQ = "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";
-      const url = "https://api.groq.com/openai/v1/chat/completions";
+      const url = "https://rexqnbpveegyfdmbslbo.supabase.co/functions/v1/chat-ia";
+      const SUPABASE_KEY = "sb_publishable_xxtlBJ_8LX55897vcVh0Eg_kJ94d_vY";
 
       const promptComportamento = "Você é a assistente virtual acolhedora de um site de saúde mental voltado para mulheres chamado 'Entre nós, Mulheres'. Responda de forma empática, curta e humanizada. Se houver risco de vida, lembre sempre do CVV (188).";
 
+      historico.push({ role: "user", content: textoPergunta });
+
       const dadosEnvio = {
-        model: "llama-3.3-70b-versatile",
         messages: [
           { role: "system", content: promptComportamento },
-          { role: "user", content: textoPergunta }
+          ...historico.slice(-10)
         ]
       };
 
@@ -61,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${SUA_API_KEY_GROQ}`
+          "apikey": SUPABASE_KEY
         },
         body: JSON.stringify(dadosEnvio)
       });
@@ -71,9 +74,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (resultado.choices && resultado.choices[0].message) {
         const textoResposta = resultado.choices[0].message.content;
+        historico.push({ role: "assistant", content: textoResposta });
         adicionarMensagem(textoResposta, "ia");
       } else if (resultado.error) {
-        adicionarMensagem("Erro da API: " + resultado.error.message, "ia");
+        const msg = typeof resultado.error === "string" ? resultado.error : resultado.error.message;
+        adicionarMensagem("Erro da API: " + msg, "ia");
       } else {
         adicionarMensagem("Recebido, mas formato inesperado.", "ia");
       }
