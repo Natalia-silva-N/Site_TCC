@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     item.querySelector(".tl-body").prepend(badge);
   }
 
-  // 1) campanha acontecendo agora (mês inteiro) ou hoje (data única)
+  // 1) campanha acontecendo agora 
   let marcou = false;
   itens.forEach((item) => {
     const mes = Number(item.dataset.mes);
