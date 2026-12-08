@@ -24,7 +24,12 @@
                 <input type="email" id="email" name="email" required>
 
                 <label for="senha">Senha:</label>
-                <input type="password" id="senha" name="senha" required>
+                <div class="campo-senha">
+                    <input type="password" id="senha" name="senha" required>
+                    <button type="button" onclick="mostrarSenha('senha', this)">
+                        Mostrar
+                    </button>
+                </div>
 
                 <button type="submit">Entrar</button>
                 <p id="mensagem" style="color:#a33;"></p>
@@ -60,5 +65,18 @@
             window.location.href = "mural.html";
         });
     </script>
+    <script>
+    function mostrarSenha(id, botao) {
+        const campo = document.getElementById(id);
+
+        if (campo.type === "password") {
+            campo.type = "text";
+            botao.textContent = "Ocultar";
+        } else {
+            campo.type = "password";
+            botao.textContent = "Mostrar";
+        }
+    }
+</script>
 </body>
 </html>
