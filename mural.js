@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let fotoBlob = null;
   let usuario = null;
 
-  // ---------- sessão ----------
+ 
   async function carregarUsuario() {
     const { data } = await db.auth.getSession();
     usuario = data.session ? data.session.user : null;
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     return false;
   }
 
-  // ---------- utilidades ----------
+  
   function escapeHTML(str) {
     const div = document.createElement("div");
     div.textContent = str == null ? "" : String(str);
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     return cores[Math.abs(hash) % cores.length];
   }
 
-  // ---------- renderização ----------
+ 
   async function render(idParaReabrirComentarios) {
     const { data: posts, error } = await db
       .from("posts")
@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     `;
   }
 
-  // ---------- ações ----------
+
   async function toggleCurtir(id, jaCurtiu) {
     if (!exigirLogin()) return;
     let error;
@@ -239,7 +239,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     render(postId);
   }
 
-  // ---------- eventos do feed (delegação) ----------
+
   feedEl.addEventListener("click", (e) => {
     const curtirBtn = e.target.closest(".curtir");
     if (curtirBtn) return toggleCurtir(curtirBtn.dataset.id, curtirBtn.dataset.liked === "true");
@@ -267,7 +267,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (input) enviarComentario(input.getAttribute("data-comentario-input"));
   });
 
-  // ---------- upload de foto (com redimensionamento) ----------
+
   if (fotoInput) {
     fotoInput.addEventListener("change", (e) => {
       const file = e.target.files[0];
@@ -301,7 +301,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // ---------- publicar novo post ----------
+
   if (enviarBtn) {
     enviarBtn.addEventListener("click", async () => {
       if (!exigirLogin()) return;
