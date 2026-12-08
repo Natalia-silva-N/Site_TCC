@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ---------- checklist do dia (salvo no navegador) ----------
+  // ---------- checklist ----------
   const CHECK_KEY = "autocuidado_checklist_v1";
   const lista = document.getElementById("check-list");
   const msg = document.getElementById("check-msg");
