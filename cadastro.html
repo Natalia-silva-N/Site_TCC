@@ -33,13 +33,10 @@
                 </div>
                 
 
-
                 <label for="confirmarSenha">Confirmar senha:</label>
                 <div class="campo-senha">
                     <input type="password" id="confirmarSenha" name="confirmarSenha" required>
-                    <button type="button" onclick="mostrarSenha('confirmarSenha', this)">
-                        Mostrar
-                    </button>
+                    <button type="button" onclick="mostrarSenha('confirmarSenha', this)">Mostrar</button>
                 </div>
 
                 <label style="display:block; margin-top:10px;">
@@ -100,13 +97,9 @@
                 msg.textContent = "Cadastro feito! Confirme seu e-mail para entrar.";
             }
         });
-    </script>
-    <script>
-    function configurarMostrarSenha(campoId, botaoId) {
-        const campo = document.getElementById(campoId);
-        const botao = document.getElementById(botaoId);
-
-        botao.addEventListener("click", function () {
+        function alternarSenha(id, botao) {
+            const campo = document.getElementById(id);
+            
             if (campo.type === "password") {
                 campo.type = "text";
                 botao.textContent = "Ocultar";
@@ -114,11 +107,7 @@
                 campo.type = "password";
                 botao.textContent = "Mostrar";
             }
-        });
-    }
-
-    configurarMostrarSenha("senha", "mostrarSenha");
-    configurarMostrarSenha("confirmarSenha", "mostrarConfirmarSenha");
+        }
     </script>
 </body>
 </html>
