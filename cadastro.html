@@ -25,12 +25,23 @@
 
                 <label for="email">E-mail:</label>
                 <input type="email" id="email" name="email" required>
-
+                
                 <label for="senha">Senha:</label>
-                <input type="password" id="senha" name="senha" minlength="6" required>
+                <div class="campo-senha">
+                    <input type="password" id="senha" name="senha" minlength="6" required>
+                    <button type="button" onclick="mostrarSenha('senha', this)">
+                        Mostrar
+                    </button>
+                </div>
+
 
                 <label for="confirmarSenha">Confirmar senha:</label>
-                <input type="password" id="confirmarSenha" name="confirmarSenha" required>
+                <div class="campo-senha">
+                    <input type="password" id="confirmarSenha" name="confirmarSenha" required>
+                    <button type="button" onclick="mostrarSenha('confirmarSenha', this)">
+                        Mostrar
+                    </button>
+                </div>
 
                 <label style="display:block; margin-top:10px;">
                     <input type="checkbox" id="termos" required>
