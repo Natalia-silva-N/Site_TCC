@@ -27,17 +27,18 @@
                 <input type="email" id="email" name="email" required>
                 
                 <label for="senha">Senha:</label>
+                <label for="senha">Senha:</label>
                 <div class="campo-senha">
                     <input type="password" id="senha" name="senha" minlength="6" required>
-                    <button type="button" id="mostrarSenha">Mostrar</button>
+                    <button type="button" onclick="alternarSenha('senha', this)">Mostrar</button>
                 </div>
                 
-
                 <label for="confirmarSenha">Confirmar senha:</label>
                 <div class="campo-senha">
                     <input type="password" id="confirmarSenha" name="confirmarSenha" required>
-                    <button type="button" onclick="mostrarSenha('confirmarSenha', this)">Mostrar</button>
+                    <button type="button" onclick="alternarSenha('confirmarSenha', this)">Mostrar</button>
                 </div>
+                
 
                 <label style="display:block; margin-top:10px;">
                     <input type="checkbox" id="termos" required>
