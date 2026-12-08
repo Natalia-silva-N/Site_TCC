@@ -88,3 +88,35 @@ a {
   main{ width:100%; padding:24px 20px; }
   .logo h1{ font-size:20px; }
 }
+
+.campo-senha {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.campo-senha input {
+    flex: 1;
+    min-width: 0;
+}
+
+.campo-senha button {
+    margin-bottom: 15px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.esqueceu-senha {
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.esqueceu-senha a {
+    text-decoration: none;
+}
+
+.esqueceu-senha a:hover {
+    text-decoration: underline;
+}
