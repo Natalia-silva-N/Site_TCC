@@ -1,4 +1,4 @@
-:root{
+  :root{
     --bg: #FBF3E8;
     --bg-soft: #F3E2CB;
     --bg-soft-2: #E9CFAE;
@@ -14,8 +14,17 @@
     --line: rgba(59,42,34,0.14);
     --shadow: 0 16px 40px -26px rgba(59,42,34,0.45);
     --radius-lg: 28px;
-    --maxw: 1120px;
+    --maxw: 1176px;
   }
+
+
+/* =========================================================
+   CORREÇÃO DE LARGURA (evita rolagem para o lado no celular)
+   ========================================================= */
+*, *::before, *::after{ box-sizing:border-box; }
+html, body{ max-width:100%; overflow-x:clip; }
+body{ overflow-wrap:break-word; }
+img, svg, video{ max-width:100%; }
 
 
   body{
@@ -304,7 +313,7 @@
     line-height: 1.5;
   }
 
-  /* ---------- ta precisando de Ajuda? ---------- */
+  /* ---------- Precisa de Ajuda? ---------- */
   .help{
     background:linear-gradient(120deg, rgba(110,36,57,0.08), rgba(124,148,115,0.10));
     border:1px solid rgba(176,129,46,0.3);
@@ -360,6 +369,11 @@ footer .closing{
   .cards{ grid-template-columns:1fr; }
 }
 
+/* =========================================================
+   RESPONSIVIDADE (celular e tablet)
+   ========================================================= */
+
+/* botões da página inicial */
 .cta-row{
   display:flex;
   flex-wrap:wrap;
@@ -367,11 +381,12 @@ footer .closing{
   margin-top:26px;
 }
 
+/* tablet */
 @media (max-width:1000px){
   .cards{ grid-template-columns:repeat(2, 1fr); }
 }
 
-
+/* tablet pequeno e celular grande */
 @media (max-width:860px){
   .hero{ padding:36px 0 48px; }
   .hero-grid{ grid-template-columns:1fr; gap:32px; }
@@ -383,7 +398,7 @@ footer .closing{
   .help .num{ font-size:1.9rem; }
 }
 
-
+/* celular */
 @media (max-width:640px){
   .wrap{ padding:0 20px; }
   section{ padding:44px 0; }
@@ -396,6 +411,10 @@ footer .closing{
   .card{ padding:22px 18px; }
   footer{ padding:36px 0 28px; }
 }
+
+/* =========================================================
+   RODAPÉ COMPLETO (colunas, ajuda e integrantes)
+   ========================================================= */
 .footer-grid{
   display:grid;
   grid-template-columns:1.4fr 1fr 1fr 1fr;
@@ -437,4 +456,23 @@ footer .closing{
 }
 @media (max-width:480px){
   .footer-grid{ grid-template-columns:1fr; }
+}
+
+/* ---------- ajustes finais de celular ---------- */
+@media (max-width:860px){
+  .hero-grid{ grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:640px){
+  .header-flex{ padding:12px 20px; gap:8px; }
+  .menu{ width:100%; flex-wrap:wrap; justify-content:space-between; gap:4px 2px; }
+  .menu a{ padding:6px 8px; font-size:0.82rem; white-space:nowrap; }
+  .cards{ grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:480px){
+  .footer-grid{ grid-template-columns:minmax(0,1fr); }
+}
+
+/* menu em uma linha só em celulares comuns */
+@media (max-width:480px){
+  .menu a{ padding:6px 6px; font-size:0.8rem; }
 }
