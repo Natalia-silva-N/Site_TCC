@@ -1,8 +1,3 @@
-/* =========================================================
-   page5.css — Informações, Autocuidado e Acompanhamento
-   Depende das variáveis e componentes de page1.css
-   ========================================================= */
-
 html{ scroll-behavior:smooth; }
 @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 
@@ -48,7 +43,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
   .page-hero-photo{ order:-1; }
 }
 
-/* ---------- índice fixo  ---------- */
+/* ---------- índice fixo (atalhos) ---------- */
 .toc{
   position:sticky;
   top:74px;
@@ -82,7 +77,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
 
 @media (max-width:640px){ .toc{ top:0; position:static; } }
 
-/* ---------- tópicos ---------- */
+/* ---------- tópicos editoriais (sem cards) ---------- */
 .topic{
   padding:68px 0;
   border-bottom:1px solid var(--line);
@@ -157,7 +152,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
   .dot-list{ grid-template-columns:1fr; }
 }
 
-/* ---------- lista de tratamentos ---------- */
+/* ---------- lista de definição (tratamentos) ---------- */
 .def{ margin:0; }
 .def-row{
   display:grid;
@@ -178,7 +173,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
   .def-row{ grid-template-columns:1fr; gap:6px; }
 }
 
-/* ---------- calendário linha do tempo das datas ---------- */
+/* ---------- calendário de datas (linha do tempo) ---------- */
 .timeline{ list-style:none; margin:0; padding:0; position:relative; }
 .timeline::before{
   content:"";
@@ -255,7 +250,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
 }
 .faixa-section{ padding:56px 0 72px; }
 
-/* ---------- linhas de item como autocuidado / passos ---------- */
+/* ---------- linhas de item (autocuidado / passos) ---------- */
 .row-item{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -577,7 +572,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
   margin-top:26px;
 }
 
-/* ---------- destaque automático e nota de fonte ---------- */
+
 .tl-badge{
   display:inline-block;
   margin-bottom:8px;
@@ -599,7 +594,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
 .maps-row{ display:flex; flex-wrap:wrap; gap:10px; }
 .maps-row .btn{ padding:10px 20px; font-size:0.88rem; }
 
-/* ---------- no celular ---------- */
+/* ---------- celular ---------- */
 @media (max-width:640px){
   .page-hero{ padding:36px 0 32px; }
   .row-item h3{ font-size:1.2rem; }
@@ -610,4 +605,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{
   .prompt-text{ min-height:5em; }
   .next-links .btn, .maps-row .btn{ flex:1 1 100%; justify-content:center; text-align:center; }
   .tl-body h3{ font-size:1.15rem; }
+}
+
+.topic-body{ min-width:0; }
+.def-row dd, .tl-body p, .block p{ overflow-wrap:anywhere; }
+@media (max-width:860px){ .page-hero-grid{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:820px){
+  .topic-grid, .breath-grid, .check-wrap, .agenda-grid{ grid-template-columns:minmax(0,1fr); }
 }
