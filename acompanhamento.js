@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   salvarBtn.addEventListener("click", () => {
+    erroEl.style.color = "var(--wine)";
     erroEl.textContent = "";
     const data = dataInput.value;
     const quem = quemInput.value.trim();
@@ -98,6 +99,9 @@ document.addEventListener("DOMContentLoaded", () => {
     quemInput.value = "";
     obsInput.value = "";
     render();
+    erroEl.style.color = "var(--sage)";
+    erroEl.textContent = "Consulta salva na sua agenda!";
+    listaEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
   listaEl.addEventListener("click", (e) => {
