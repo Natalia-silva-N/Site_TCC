@@ -9,7 +9,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const salvarBtn = document.getElementById("c-salvar");
   const erroEl = document.getElementById("c-erro");
 
-  if (!listaEl || !salvarBtn) return;
+  // Mostra um aviso visível na página (útil para descobrir o problema no celular)
+  function avisarNaPagina(msg) {
+    const p = document.createElement("p");
+    p.setAttribute("role", "alert");
+    p.style.cssText = "margin:14px 0;padding:12px 16px;border-radius:12px;background:#fff;border:1px solid #6E2439;color:#6E2439;font-size:0.9rem;line-height:1.5";
+    p.textContent = msg;
+    const alvo = document.querySelector("#agenda .wrap") || document.body;
+    alvo.prepend(p);
+  }
+
+  if (!listaEl || !salvarBtn || !dataInput || !quemInput || !erroEl) {
+    avisarNaPagina("A agenda não conseguiu iniciar: o arquivo acompanhamento.html desta página está desatualizado. Envie a versão mais recente do acompanhamento.html para o GitHub e atualize a página.");
+    return;
+  }
 
   function uid() {
     return "c_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
@@ -24,7 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function carregar() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
+      const dados = raw ? JSON.parse(raw) : [];
+      return Array.isArray(dados) ? dados : [];
     } catch (e) {
       return [];
     }
@@ -33,9 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function salvar(consultas) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(consultas));
-      return true;
+      // confere se realmente gravou
+      return localStorage.getItem(STORAGE_KEY) !== null;
     } catch (e) {
-      erroEl.textContent = "Não foi possível salvar neste navegador.";
       return false;
     }
   }
@@ -45,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function formatarData(iso) {
-    const [a, m, d] = iso.split("-");
+    const [a, m, d] = String(iso).split("-");
     return d + "/" + m + "/" + a;
   }
 
@@ -72,36 +86,46 @@ document.addEventListener("DOMContentLoaded", () => {
     }).join("") + "</ul>";
   }
 
+  function mostrarMensagem(texto, ok) {
+    erroEl.style.color = ok ? "var(--sage)" : "var(--wine)";
+    erroEl.textContent = texto;
+  }
+
   salvarBtn.addEventListener("click", () => {
-    erroEl.style.color = "var(--wine)";
-    erroEl.textContent = "";
-    const data = dataInput.value;
-    const quem = quemInput.value.trim();
+    try {
+      mostrarMensagem("", false);
+      const data = dataInput.value;
+      const quem = quemInput.value.trim();
 
-    if (!data || !quem) {
-      erroEl.textContent = "Preencha a data e o nome do profissional ou local.";
-      return;
+      if (!data || !quem) {
+        mostrarMensagem("Preencha a data e o nome do profissional ou local.", false);
+        return;
+      }
+
+      const consultas = carregar();
+      consultas.push({
+        id: uid(),
+        data,
+        hora: horaInput ? horaInput.value : "",
+        quem,
+        obs: obsInput ? obsInput.value.trim() : ""
+      });
+
+      if (!salvar(consultas)) {
+        mostrarMensagem("Não foi possível salvar neste navegador. Verifique se ele não está bloqueando o armazenamento do site (aba anônima ou bloqueio de cookies).", false);
+        return;
+      }
+
+      dataInput.value = "";
+      if (horaInput) horaInput.value = "";
+      quemInput.value = "";
+      if (obsInput) obsInput.value = "";
+      render();
+      mostrarMensagem("Consulta salva na sua agenda!", true);
+      listaEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (erro) {
+      mostrarMensagem("Algo deu errado ao salvar: " + erro.message, false);
     }
-
-    const consultas = carregar();
-    consultas.push({
-      id: uid(),
-      data,
-      hora: horaInput.value,
-      quem,
-      obs: obsInput.value.trim()
-    });
-
-    if (!salvar(consultas)) return;
-
-    dataInput.value = "";
-    horaInput.value = "";
-    quemInput.value = "";
-    obsInput.value = "";
-    render();
-    erroEl.style.color = "var(--sage)";
-    erroEl.textContent = "Consulta salva na sua agenda!";
-    listaEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
   listaEl.addEventListener("click", (e) => {
