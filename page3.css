@@ -261,3 +261,7 @@
   .novo-comentario input{ min-width:0; }
   .foto-preview{ max-width:100%; }
 }
+
+/* ---------- correção: textos longos no mural ---------- */
+.post-texto, .comentario .texto{ overflow-wrap:anywhere; }
+.mural-layout{ width:100%; }
