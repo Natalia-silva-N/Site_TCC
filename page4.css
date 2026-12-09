@@ -146,3 +146,23 @@
   .contato-list li svg{ margin-top:3px; }
   .aviso-faixa{ padding:18px 20px; }
 }
+
+/* ---------- correção: textos e links longos no celular ---------- */
+.recurso-card{ grid-template-columns:minmax(0,1fr) auto; }
+.recurso-card > div{ min-width:0; }
+.contato-list li{
+  display:block;
+  position:relative;
+  padding-left:28px;
+  line-height:1.55;
+}
+.contato-list li svg{
+  position:absolute;
+  left:0; top:0.2em;
+  margin:0;
+}
+.contato-list a{ overflow-wrap:anywhere; word-break:break-word; }
+@media (max-width:700px){
+  .emergencia-grid{ grid-template-columns:minmax(0,1fr); }
+  .recurso-card{ grid-template-columns:minmax(0,1fr); }
+}
