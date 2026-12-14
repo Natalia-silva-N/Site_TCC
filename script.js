@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     mensagensBox.scrollTop = mensagensBox.scrollHeight;
 
     try {
-      const url = "https://supabase.co";
+      const url = "https://rexqnbpveegyfdmbslbo.supabase.co/functions/v1/chat-ia";
       const SUPABASE_KEY = "sb_publishable_xxtlBJ_8LX55897vcVh0Eg_kJ94d_vY";
 
       const promptComportamento = `Você é a assistente virtual acolhedora do site 'Entre nós, Mulheres', focado apenas em saúde mental feminina. Siga estas regras:
