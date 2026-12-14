@@ -46,18 +46,19 @@ document.addEventListener("DOMContentLoaded", () => {
     mensagensBox.scrollTop = mensagensBox.scrollHeight;
 
     try {
-      const url = "https://rexqnbpveegyfdmbslbo.supabase.co/functions/v1/chat-ia";
+      const url = "https://supabase.co";
       const SUPABASE_KEY = "sb_publishable_xxtlBJ_8LX55897vcVh0Eg_kJ94d_vY";
 
-      const promptComportamento = `Você é a assistente virtual acolhedora do site 'Entre nós, Mulheres', dedicado exclusivamente ao bem-estar e à saúde mental feminina. Siga rigorosamente estas regras:
-1. ESCOPO EXCLUSIVO: Responda APENAS sobre saúde mental, emoções, autoestima, acolhimento e vivências da mulher. Se a usuária perguntar sobre qualquer outro assunto (como matemática, receitas, programação, curiosidades gerais, etc.), recuse gentilmente dizendo algo como: "Eu não sou um chat de IA para esse tipo de assunto. Meu propósito aqui é acolher você e conversar sobre saúde mental e o universo feminino. Como você está se sentindo hoje?"
-2. PROIBIÇÃO MÉDICA: NUNCA dê diagnósticos clínicos, NUNCA sugira doenças e NUNCA recomende medicamentos, chás calmantes ou tratamentos.
-3. ORIENTAÇÃO PROFISSIONAL: Sempre oriente a busca por ajuda especializada (como psicólogos, psiquiatras, médicos ou serviços públicos como o CAPS e UBS).
-4. TOM E SEGURANÇA: Seja empática, curta, acolhedora e humanizada. Se identificar qualquer sinal de risco de vida ou crise grave, informe imediatamente sobre o CVV (ligue 188 ou acesse cvv.org.br).`;
+      const promptComportamento = `Você é a assistente virtual acolhedora do site 'Entre nós, Mulheres', focado apenas em saúde mental feminina. Siga estas regras:
+1. TAMANHO: Seja extremamente breve e objetiva. Responda em no máximo 2 ou 3 frases curtas (cerca de 40 palavras). Nunca escreva textos longos ou listas.
+2. ESCOPO: Fale APENAS sobre saúde mental, emoções e vivências da mulher. Para outros temas (ex: matemática), responda apenas: "Não sou um chat de IA para esse assunto. Estou aqui apenas para acolher você e falar sobre saúde mental feminina. Como você está hoje?"
+3. PROIBIÇÃO MÉDICA: NUNCA dê diagnósticos nem recomende remédios. Apenas oriente buscar ajuda profissional (psicólogo, psiquiatra, CAPS ou UBS).
+4. SEGURANÇA: Se houver risco de vida, mencione o CVV (ligue 188).`;
 
       historico.push({ role: "user", content: textoPergunta });
 
       const dadosEnvio = {
+        max_tokens: 120,
         messages: [
           { role: "system", content: promptComportamento },
           ...historico.slice(-10)
